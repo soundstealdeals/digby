@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Digby’s Crates: vinyl deals</title><meta name="description" content="Vinyl price drops Digby found. Old deals are taken out."><meta name="theme-color" content="#24132c"><link rel="icon" href="digby.png">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Digby’s Crates: vinyl deals</title><meta name="description" content="Vinyl price drops Digby found. Old deals are taken out."><meta name="theme-color" content="#24132c"><meta property="og:type" content="website"><meta property="og:site_name" content="Digby’s Crates"><meta property="og:title" content="Digby’s Crates"><meta property="og:description" content="Vinyl deals, dug up by a raccoon with taste."><meta property="og:url" content="https://soundstealdeals.github.io/digby/"><meta property="og:image" content="https://soundstealdeals.github.io/digby/share.png"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="digby.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Hanken+Grotesk:wght@500;700;800&display=swap"><style>
 :root{--ink:#24132c;--cream:#fff4e4;--yellow:#f2bd4b;--orange:#ef5b34;--teal:#17a398;--show:Caprasimo,'Cooper Black',Georgia,serif}
 *{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
@@ -22,7 +22,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 
 /* the counter under him */
 #bar{max-width:1120px;margin:auto;padding:26px 16px 4px;text-align:center}
-#bar p{font:400 clamp(20px,6.5vw,40px)/1.08 var(--show);text-wrap:balance;color:var(--yellow)}
+#bar p:first-child{font:400 clamp(20px,6.5vw,40px)/1.08 var(--show);text-wrap:balance;color:var(--yellow)}
 #tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
 #bar p span{display:inline-block}#kinds{display:flex;gap:8px;margin:10px -16px 0;padding:4px 16px;overflow-x:auto;scrollbar-width:none}#kinds::-webkit-scrollbar{display:none}#kinds button{flex:none}#kinds button:first-child{margin-left:auto}#kinds button:last-child{margin-right:auto}
 #tools button,#kinds button{min-height:44px;padding:0 17px;border-radius:22px;border:2px solid #6c4b78;font-weight:700}
@@ -31,7 +31,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{colo
 
 /* the records */
 ol{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:1160px;margin:auto;padding:24px 14px 20px;perspective:1400px}
-li{flex:0 1 430px;min-width:0;width:100%;view-transition-class:rec}
+li{position:relative;flex:0 1 430px;min-width:0;width:100%;view-transition-class:rec}
 @media(min-width:760px){li{flex-basis:calc(50% - 10px);max-width:430px}}@media(min-width:1120px){li{flex-basis:calc(33.33% - 14px)}}
 .rec{--card:#4a2b57;--glow:#7b4c8d;--lab:var(--orange);--wax:#1a131d;--groove:#ffffff17;position:relative;display:flex;flex-direction:column;height:100%;padding:16px;border-radius:22px;text-decoration:none;background:radial-gradient(circle at 30% 24%,var(--glow),transparent 62%),var(--card);overflow:hidden;transition:transform .25s ease-out;transform-style:flat}
 .art{position:relative;display:block;aspect-ratio:1.5;margin-bottom:16px}
@@ -63,6 +63,12 @@ i{flex:none;font-style:normal;font-weight:800;font-size:17px;line-height:1;backg
 @media(hover:hover){.rec:hover i{background:var(--yellow)}.rec:hover .disc{--out:1.13}.rec:hover .hype{transform:rotate(4deg) scale(1.07);transition-delay:0s}}
 .picked .rec{animation:picked .8s ease-out;outline:5px solid var(--yellow)}@keyframes picked{0%{transform:none}25%{transform:rotate(-2.4deg) scale(1.03)}50%{transform:rotate(2deg) scale(1.03)}75%{transform:rotate(-1deg)}100%{transform:none}}
 
+.send{position:absolute;right:10px;top:10px;z-index:5;width:46px;height:46px;border-radius:50%;background:#24132ccc;display:grid;place-items:center}.send svg{width:21px;height:21px;fill:none;stroke:var(--cream);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.send:hover{background:var(--ink)}
+.when{position:absolute;left:0;bottom:12px;z-index:4;background:var(--teal);color:var(--ink);font:400 19px/1 var(--show);padding:9px 13px 10px 11px;border-radius:0 10px 10px 0;box-shadow:2px 3px 8px #0006}
+.new .sleeve::before{content:"Just added";width:auto;inset:0 auto auto 0;z-index:2;background:var(--orange);color:var(--ink);font:400 17px/1 var(--show);padding:7px 11px 8px;border-radius:0 0 9px 0}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:10;background:var(--cream);color:var(--ink);font-weight:700;border-radius:24px;padding:12px 20px;box-shadow:0 4px 16px #0008;width:max-content;max-width:calc(100% - 28px)}
+#follow{max-width:430px;margin:26px auto 0;padding:0 20px;text-align:center}#follow p{font:400 23px/1.15 var(--show);color:var(--yellow);text-wrap:balance}#follow a{display:inline-block;margin-top:16px;padding:17px 28px;border-radius:28px;background:var(--teal);color:var(--ink);font-weight:800;font-size:18px;line-height:1.1;text-decoration:none}
+#earn{font-size:14px;color:#d9c8dc;margin-top:14px}
 #none{max-width:420px;margin:26px auto;padding:0 20px;text-align:center;font-size:18px;text-wrap:balance}
 footer{position:relative;overflow:hidden;margin-top:34px;padding:150px 20px 104px;text-align:center;font-size:15px;color:#ecdcec}
 footer>p{position:relative;max-width:330px;margin:0 auto 12px;text-wrap:balance}footer a{display:inline-block;padding:11px 4px;font-weight:700;color:var(--yellow)}
@@ -77,16 +83,20 @@ footer>p{position:relative;max-width:330px;margin:0 auto 12px;text-wrap:balance}
 <button id="digby" aria-label="Digby the raccoon. Press and he says something."><img src="digby.png" alt="" style="width:100%;margin-top:35%"></button><p id="say">Vinyl deals I dug up.</p><p class="sr" id="said" aria-live="polite"></p></header>
 <main><div id="bar"><p><span>Vinyl deals I dug up.</span> <span>Old ones get thrown out.</span></p><div id="tools"><button type="button" id="play" aria-pressed="false">Play the beat</button></div><div id="kinds" hidden></div></div>
 <ol>
-<li data-t="1798373541004"><a class="rec box wax" href="https://www.amazon.com/dp/B0GZSYYGT1" target="_blank" rel="nofollow noopener"><span class="art"><span class="disc" style="--far:52%"><b></b></span><span class="disc" style="--far:42%"><b></b></span><span class="disc" style="--far:32%"><b></b></span><span class="sleeve"><img src="img/48a967cb9239585d.jpg" alt=""></span><span class="hype"><mark>−39%</mark><b>$24.99</b><s>$40.99</s></span></span><strong>wdsd</strong><em>to</em><span class="why">30-day Low Price</span><span class="tags"><q>2xLP</q><q>3xLP</q><q class=gold>Limited edition</q><q>Box set</q><q>Color variant</q></span><span class="buy"><time>Checked Dec 27</time><i>Get it</i></span></a></li>
+<li data-t="1798383257119" data-id="67df84fe8c" data-end="1798642457119"><a class="rec" href="https://bsky.app/profile/vinyldrops.bsky.social/post/3mmcb66w64s23" target="_blank" rel="nofollow noopener"><span class="art"><span class="disc" style="--far:52%"><b></b></span><span class="sleeve"><img src="img/03008552218fe01a.jpg" alt=""></span></span><strong>wdsd</strong><em>to</em><span class="buy"><time>Checked Dec 27</time><i>See price</i></span></a><button class="send" type="button" aria-label="Share wdsd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v8h14v-8"/></svg></button></li>
+<li data-t="1798373541004" data-id="e70668645d" data-end="1798632741004"><a class="rec box wax" href="https://www.amazon.com/dp/B0GZSYYGT1" target="_blank" rel="nofollow noopener"><span class="art"><span class="disc" style="--far:52%"><b></b></span><span class="disc" style="--far:42%"><b></b></span><span class="disc" style="--far:32%"><b></b></span><span class="sleeve"><img src="img/48a967cb9239585d.jpg" alt=""></span><span class="hype"><mark>−39%</mark><b>$24.99</b><s>$40.99</s></span></span><strong>wdsd</strong><em>to</em><span class="why">30-day Low Price</span><span class="tags"><q>2xLP</q><q>3xLP</q><q class=gold>Limited edition</q><q>Box set</q><q>Color variant</q></span><span class="buy"><time>Checked Dec 27</time><i>Get it</i></span></a><button class="send" type="button" aria-label="Share wdsd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.500 7.500 12 3l4.500 4.500M5 12v8h14v-8"/></svg></button></li>
 </ol><p id="none" hidden>Nothing good enough right now. I’m still digging, come back tomorrow.</p></main>
 <footer><svg id="end" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="496" fill="#160b1c"/><g fill="none" stroke="#3d2748" stroke-width="2"><circle cx="500" cy="500" r="484"/><circle cx="500" cy="500" r="476"/><circle cx="500" cy="500" r="468"/><circle cx="500" cy="500" r="460"/><circle cx="500" cy="500" r="452"/><circle cx="500" cy="500" r="444"/></g><path id="groove" d="M95 500 A405 405 0 0 1 905 500" fill="none"/><text text-anchor="middle"><textPath href="#groove" startOffset="50%">THAT’S THE WHOLE CRATE</textPath></text></svg>
-<p>Prices were right when I checked them and can change any time. The price on Amazon is the one that counts.</p></footer>
+<p>Prices were right when I checked them and can change any time. The price on Amazon is the one that counts.</p></footer><p id="toast" role="status" hidden></p>
 <button id="mini" type="button" aria-label="Stop the beat" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4.500v14H3zM10.500 2H15v14h-4.500z"/></svg></button>
 <script src="digby.js?27e17d42"></script><script>
 (function(){
 var $=function(i){return document.getElementById(i)},all=function(q,r){return [].slice.call((r||document).querySelectorAll(q))},calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
 /* old deals hide themselves */
-var recs=all('li').filter(function(l){var old=Date.now()-l.dataset.t>259200000;l.hidden=old;return !old}),empty=!recs.length;$('none').hidden=!empty;
+var recs=all('li').filter(function(l){var old=Date.now()>l.dataset.end;l.hidden=old;return !old}),empty=!recs.length;$('none').hidden=!empty;
+/* new releases: "Out Jan 17" becomes "Out now" by itself, and a price nobody checked for days is taken off */
+var d0=new Date(),today=d0.getFullYear()+'-'+('0'+(d0.getMonth()+1)).slice(-2)+'-'+('0'+d0.getDate()).slice(-2);
+recs.forEach(function(l){var o=l.dataset.out,b=l.querySelector('i'),p=l.querySelector('.hype');if(!o)return;if(o<=today){l.querySelector('.when').textContent='Out now';if(b.textContent==='Pre-order')b.textContent=p?'Get it':'See price'}if(p&&Date.now()-l.dataset.t>259200000){p.remove();if(o<=today)b.textContent='See price'}});
 recs.forEach(function(l){var h=Math.floor((Date.now()-l.dataset.t)/36e5),t=l.querySelector('time');if(h<24&&h>=0)t.textContent='Checked '+(h<1?'just now':h===1?'an hour ago':h+' hours ago')});
 
 /* every card takes the colour of its cover */
@@ -107,7 +117,18 @@ var n=recs.length,lines=empty?['Nothing good enough today. I have standards.','S
  n===1?'One good one today. I checked.':n+' good ones today. I checked.','You came for one record. Sure you did.','I check the prices. You check your shelf space.','Your shelf is full? Buy a shelf.','I throw the old deals out. Raccoon, ironically.','Keep staring. The price won’t get shy.','It’s not hoarding if it’s alphabetical.','Tell them it was a gift. From you.'];
 var li=0,typing;
 function say(t){clearInterval(typing);$('said').textContent=t;var i=calm?t.length:0,p=$('say'),put=function(){p.textContent=t.slice(0,i);if(i<t.length){var s=document.createElement('s');s.textContent=t.slice(i);p.appendChild(s)}};put();if(calm)return;talk=1;typing=setInterval(function(){i++;put();if(i>=t.length){clearInterval(typing);talk=0}},36)}
-setTimeout(function(){say(lines[0])},calm?0:500);
+/* what is new since the last visit: remembered on the visitor's own phone only */
+var ids=recs.map(function(l){return l.dataset.id}),hello=lines[0],want=location.hash.slice(1);
+try{var M=JSON.parse(localStorage.getItem('digby')||'null'),back=M&&Date.now()-M.at>18e5,base=M?(back?M.ids:M.base):null;
+ if(base){var fresh=recs.filter(function(l){return base.indexOf(l.dataset.id)<0});fresh.forEach(function(l){l.classList.add('new')});if(back&&n)hello=fresh.length?'You’re back. '+(fresh.length===1?'One new one':fresh.length+' new ones')+' since last time.':'Back already? Nothing new yet. I’m digging.'}
+ localStorage.setItem('digby',JSON.stringify({at:Date.now(),ids:ids,base:base}))}catch(e){}
+/* a link to one record */
+if(want){var hit1=recs.filter(function(l){return l.dataset.id===want})[0];if(hit1){hello='This one? Good choice.';setTimeout(function(){spot(hit1)},calm?0:1500)}else if(n)hello='That one’s gone. These aren’t.';try{history.replaceState(null,'',location.pathname)}catch(e){}}
+function spot(l){all('.picked').forEach(function(x){x.classList.remove('picked')});l.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});setTimeout(function(){l.classList.add('picked')},calm?0:450)}
+var tt;function toast(t){var b=$('toast');b.textContent=t;b.hidden=false;clearTimeout(tt);tt=setTimeout(function(){b.hidden=true},3500)}
+recs.forEach(function(l){l.querySelector('.send').addEventListener('click',function(){var u=new URL('r/'+l.dataset.id,location.href.split('#')[0]).href,t=l.querySelector('strong').textContent;
+ if(navigator.share)navigator.share({title:t,url:u}).catch(function(){});else if(navigator.clipboard)navigator.clipboard.writeText(u).then(function(){toast('Link copied. Now annoy a friend.')},function(){toast(u)});else toast(u)})});
+setTimeout(function(){say(hello)},calm?0:500);
 box.addEventListener('click',function(){li=(li+1)%lines.length;say(lines[li]);hop=performance.now()});
 var hop=-1e4;
 addEventListener('pointermove',function(e){eyes(e.clientX,e.clientY)},{passive:true});addEventListener('pointerdown',function(e){eyes(e.clientX,e.clientY)},{passive:true});
@@ -150,11 +171,11 @@ if(!calm&&'IntersectionObserver' in window){root.classList.add('js');
 
 /* with more records: pick by kind, or let Digby pick */
 function add(box,t,id,fn){var b=document.createElement('button');b.type='button';b.textContent=t;if(id)b.id=id;b.onclick=fn;box.appendChild(b);return b}
-if(n>2){var pk=-1;add($('tools'),'Digby, pick one','pick',function(){var L=recs.filter(function(l){return !l.hidden}),i;do i=Math.floor(Math.random()*L.length);while(L.length>1&&L[i]===pk);pk=L[i];all('.picked').forEach(function(l){l.classList.remove('picked')});pk.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});setTimeout(function(){pk.classList.add('picked')},calm?0:450)});
- var kinds={};recs.forEach(function(l){all('q',l).forEach(function(q){(kinds[q.textContent]=kinds[q.textContent]||[]).push(l)})});kinds=Object.keys(kinds).filter(function(k){return kinds[k].length<n}).sort(function(a,b){return kinds[b].length-kinds[a].length}).slice(0,5);
- if(n>3&&kinds.length){$('kinds').hidden=false;var bs=[],show=function(k,b){var run=function(){recs.forEach(function(l){l.hidden=!!k&&!all('q',l).some(function(q){return q.textContent===k});l.classList.remove('picked')});bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)})};document.startViewTransition&&!calm?document.startViewTransition(run):run()};
+var news=recs.filter(function(l){return l.dataset.out}).length,both=news>0&&news<n;if(n>2){var pk=-1;add($('tools'),'Digby, pick one','pick',function(){var L=recs.filter(function(l){return !l.hidden}),i;do i=Math.floor(Math.random()*L.length);while(L.length>1&&L[i]===pk);pk=L[i];spot(pk)});
+ var kinds={};if(both)recs.forEach(function(l){var k=l.dataset.out?'New releases':'Price drops';l.dataset.kind=k;(kinds[k]=kinds[k]||[]).push(l)});recs.forEach(function(l){all('q',l).forEach(function(q){(kinds[q.textContent]=kinds[q.textContent]||[]).push(l)})});var kindOf=kinds;kinds=Object.keys(kinds).filter(function(k){return kinds[k].length<n}).sort(function(a,b){var t=function(k){return k==='Price drops'?2e3:k==='New releases'?1e3:kinds[k].length};return t(b)-t(a)}).slice(0,both?6:5);
+ if((n>3||both)&&kinds.length){$('kinds').hidden=false;var bs=[],show=function(k,b){var run=function(){recs.forEach(function(l){l.hidden=!!k&&kindOf[k].indexOf(l)<0;l.classList.remove('picked')});bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)})};document.startViewTransition&&!calm?document.startViewTransition(run):run()};
   ['All'].concat(kinds).forEach(function(k,i){var b=add($('kinds'),k,'',function(){show(i?k:'',b)});b.setAttribute('aria-pressed',!i);bs.push(b)})}}
 })();
 /* browsers keep a page for 10 minutes: ask for the newest version, and load it once if this one is old */
-var V='3c8625069831';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(!/^[0-9a-f]{12}$/.test(n)||n===V||sessionStorage.getItem('v')===n)return;sessionStorage.setItem('v',n);return fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()})}).catch(function(){})
+var V='2d9029ef0aab';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(!/^[0-9a-f]{12}$/.test(n)||n===V||sessionStorage.getItem('v')===n)return;sessionStorage.setItem('v',n);return fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()})}).catch(function(){})
 </script></body></html>
