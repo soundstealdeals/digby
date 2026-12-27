@@ -92,7 +92,7 @@
     const big = p.eye === 'wide' ? 1.13 : 1, r = p.eye === 'wide' ? 0.74 : 1, lid = Math.min(1, p.lid), top = cy - ry * big, h = ry * 2 * big;
     const edge = top + h * lid, low = cy + ry * big - h * p.lidLow;
     return `<clipPath id="${id}"><ellipse cx="${cx}" cy="${cy}" rx="${rx * big}" ry="${ry * big}"/></clipPath><g clip-path="url(#${id})"><rect x="${cx - 80}" y="${cy - 90}" width="160" height="180" fill="#fffdf8"/><path d="M${cx - 80} ${cy - 90} h160 v52 q-80 26 -160 0Z" fill="#d9cfe0" opacity=".7"/>
-      <circle cx="${px}" cy="${py}" r="${44 * r}" fill="${C.irisDark}"/><circle cx="${px}" cy="${py + 4}" r="${38 * r}" fill="${C.iris}"/><circle cx="${px}" cy="${py}" r="${28 * r}" fill="#1c1018"/><circle cx="${px - 12}" cy="${py - 15}" r="${11.5}" fill="#fff"/><circle cx="${px + 13}" cy="${py + 14}" r="5.5" fill="#fff" opacity=".85"/>
+      <g class="iris"><circle cx="${px}" cy="${py}" r="${44 * r}" fill="${C.irisDark}"/><circle cx="${px}" cy="${py + 4}" r="${38 * r}" fill="${C.iris}"/><circle cx="${px}" cy="${py}" r="${28 * r}" fill="#1c1018"/><circle cx="${px - 12}" cy="${py - 15}" r="${11.5}" fill="#fff"/><circle cx="${px + 13}" cy="${py + 14}" r="5.5" fill="#fff" opacity=".85"/></g>
       ${lid > .02 ? `<path d="M${cx - 90} ${cy - 110} h180 V${edge + side * p.browTilt * 14} Q${cx} ${edge + 15 * (1 - lid)} ${cx - 90} ${edge - side * p.browTilt * 14}Z" fill="#5d4a68" ${S}/>` : ''}${p.lidLow > .02 ? `<path d="M${cx - 90} ${cy + 110} h180 V${low + 6} Q${cx} ${low - 14} ${cx - 90} ${low + 6}Z" fill="#5d4a68" ${S}/>` : ''}</g><ellipse cx="${cx}" cy="${cy}" rx="${rx * big}" ry="${ry * big}" fill="none" ${S}/>`;
   }
 
@@ -150,8 +150,8 @@
     const front = a => /rest|down|chin|hold|dig|chest|thumb|point|cup/.test(typeof a === 'string' ? a : a[2] < .5 ? a[0] : a[1]);
     const A = [[p.armL, false, p.wave], [p.armR, true, p.wave * !!p.waveR]].map(([a, flip, w]) => { const [s, h2] = arm(a, flip, w), f = front(a); return { f, dig: dig(a), s: s + (f ? seam(flip) : ''), h: h2 }; });
     const put = (k, test) => A.filter(test).map(a => a[k]).join('');
-    return `<g class="digby">${tail(p)}<g transform="translate(0 ${p.bodyY}) translate(500 1330) scale(${1 + p.squash * .5} ${1 - p.squash}) translate(-500 -1330)">
-      ${put('s', a => !a.f)}${put('h', a => !a.f)}${body(p)}${p.wearBody || ''}${head(p)}${put('s', a => a.f)}
+    return `<g class="digby">${p.armsOnly ? '' : tail(p)}<g transform="translate(0 ${p.bodyY}) translate(500 1330) scale(${1 + p.squash * .5} ${1 - p.squash}) translate(-500 -1330)">
+      ${put('s', a => !a.f)}${put('h', a => !a.f)}${p.armsOnly ? '<g class="head"></g>' : body(p) + (p.wearBody || '') + head(p)}${put('s', a => a.f)}
       ${h ? `<g class="held"><g transform="translate(${h.x ?? 330} ${h.y ?? 716}) rotate(${h.rot ?? -4} 170 170)">${h.real ? realCover(h) : h.disc ? vinyl(170, 196, 176, p.spin) : sleeve(0, 0, h.size ?? 340, h.art ?? 0, p.spin)}</g></g>` : ''}
       ${put('h', a => a.f && a.dig)}</g>${p.crate ? crateBack() + crateFront() : ''}
       <g transform="translate(0 ${p.bodyY})">${put('h', a => a.f && !a.dig)}</g></g>`;
