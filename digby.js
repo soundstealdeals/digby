@@ -59,9 +59,15 @@
       [.46, .36, .26, .16].map((k, i) => `<circle cx="${s / 2}" cy="${s}" r="${s * k * 2}" fill="${['#f2bd4b', '#fff0d6', '#17a398', '#41324a'][i]}"/>`).join(''),
       `<path d="M${s * .5} ${s * .12} L${s * .62} ${s * .42} L${s * .94} ${s * .44} L${s * .68} ${s * .63} L${s * .78} ${s * .94} L${s * .5} ${s * .75} L${s * .22} ${s * .94} L${s * .32} ${s * .63} L${s * .06} ${s * .44} L${s * .38} ${s * .42}Z" fill="#ff9f7a"/>`,
       [0, 1, 2, 3].map(i => `<path d="M${-s * .1 + i * s * .3} ${s} L${s * .2 + i * s * .3} 0" stroke="${['#ef5b34', '#41324a'][i % 2]}" stroke-width="${s * .12}"/>`).join('')][art % 4];
-    return `${vinyl(x + s * .5, y + s * .2, s * .46, spin, bg)}<clipPath id="${id}"><rect width="${s}" height="${s}" rx="10"/></clipPath><g transform="translate(${x} ${y})"><g clip-path="url(#${id})"><rect width="${s}" height="${s}" fill="${bg}"/>${pic}<path d="M0 0 H${s * .16} L0 ${s * .9}Z" fill="#fff" opacity=".16"/></g><rect width="${s}" height="${s}" rx="10" fill="none" ${S}/></g>`;
+    return `${spin === null ? '' : vinyl(x + s * .5, y + s * .2, s * .46, spin, bg)}<clipPath id="${id}"><rect width="${s}" height="${s}" rx="10"/></clipPath><g transform="translate(${x} ${y})"><g clip-path="url(#${id})"><rect width="${s}" height="${s}" fill="${bg}"/>${pic}<path d="M0 0 H${s * .16} L0 ${s * .9}Z" fill="#fff" opacity=".16"/></g><rect width="${s}" height="${s}" rx="10" fill="none" ${S}/></g>`;
   }
 
+  /** A real cover in his hands, with a price sticker (deals page) */
+  function realCover(h) {
+    const s = h.size, id = 'rc' + (++uid), t = h.sticker;
+    return (h.img ? `<clipPath id="${id}"><rect width="${s}" height="${s}" rx="10"/></clipPath><g clip-path="url(#${id})"><rect width="${s}" height="${s}" fill="#fff"/><image href="${h.img}" width="${s}" height="${s}" preserveAspectRatio="xMidYMid slice"/></g><rect width="${s}" height="${s}" rx="10" fill="none" ${S}/>` : sleeve(0, 0, s, h.art || 0, null))
+      + (t ? `<g transform="translate(${s - 14} 40) rotate(10)"><circle r="98" fill="#f2bd4b" ${S}/><circle r="83" fill="none" stroke="${C.line}" stroke-width="4" stroke-dasharray="10 8" opacity=".5"/><text y="15" text-anchor="middle" font-family="Cooper Black" font-size="${Math.min(54, 275 / t.length)}" fill="${C.line}">${t}</text></g>` : '');
+  }
   function mouth(p) {
     const o = p.open, x = 500, y = 592;
     const line = d => `<path d="${d}" fill="none" ${S}/>`, id = 'm' + (++uid);
@@ -146,7 +152,7 @@
     const put = (k, test) => A.filter(test).map(a => a[k]).join('');
     return `<g class="digby">${tail(p)}<g transform="translate(0 ${p.bodyY}) translate(500 1330) scale(${1 + p.squash * .5} ${1 - p.squash}) translate(-500 -1330)">
       ${put('s', a => !a.f)}${put('h', a => !a.f)}${body(p)}${p.wearBody || ''}${head(p)}${put('s', a => a.f)}
-      ${h ? `<g transform="translate(${h.x ?? 330} ${h.y ?? 716}) rotate(${h.rot ?? -4} 170 170)">${h.disc ? vinyl(170, 196, 176, p.spin) : sleeve(0, 0, h.size ?? 340, h.art ?? 0, p.spin)}</g>` : ''}
+      ${h ? `<g class="held"><g transform="translate(${h.x ?? 330} ${h.y ?? 716}) rotate(${h.rot ?? -4} 170 170)">${h.real ? realCover(h) : h.disc ? vinyl(170, 196, 176, p.spin) : sleeve(0, 0, h.size ?? 340, h.art ?? 0, p.spin)}</g></g>` : ''}
       ${put('h', a => a.f && a.dig)}</g>${p.crate ? crateBack() + crateFront() : ''}
       <g transform="translate(0 ${p.bodyY})">${put('h', a => a.f && !a.dig)}</g></g>`;
   }
