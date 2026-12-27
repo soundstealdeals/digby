@@ -1,8 +1,160 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Digby’s Crates: vinyl deals</title><meta name="description" content="Vinyl price drops Digby found. Old deals are taken out."><link rel="icon" href="digby.png"><style>
-*{box-sizing:border-box;margin:0;padding:0}body{background:#3b2244;color:#fff4e4;font:17px/1.4 Poppins,'Segoe UI',system-ui,sans-serif;padding:28px 16px 56px}main{max-width:600px;margin:auto}header{text-align:center;margin-bottom:26px}header img{width:112px;height:112px;border-radius:50%;border:5px solid #f2bd4b}h1{font:700 38px/1.1 'Cooper Black',Georgia,serif;color:#f2bd4b;margin:12px 0 6px}
-ol{list-style:none;display:grid;gap:12px}a{color:inherit}[hidden]{display:none!important}a:focus-visible{outline:4px solid #17a398;outline-offset:3px}li a{display:flex;gap:14px;background:#fff4e4;color:#2a1a2e;border-radius:14px;padding:12px;text-decoration:none}li img,.lp{flex:none;width:104px;height:104px;border-radius:8px;object-fit:cover}.lp{border-radius:50%;background:radial-gradient(circle,#fff4e4 0 4%,#c9431d 5% 19%,#241a2b 20% 29%,#3c3045 30% 31%,#241a2b 32% 43%,#3c3045 44% 45%,#241a2b 46% 57%,#3c3045 58% 59%,#241a2b 60%)}
-.tx{flex:1;min-width:0;overflow-wrap:anywhere;position:relative;padding-bottom:2px}strong,em,small,time{display:block;font-style:normal}strong{line-height:1.25}em{color:#5a4760}.tags{display:flex;flex-wrap:wrap;gap:5px;margin:5px 0 3px}q{quotes:none;font-size:12.5px;font-weight:600;background:#f2bd4b;border-radius:6px;padding:2px 8px}small{color:#0f6b63;font-size:14px;margin-top:2px}.pr{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px;margin-top:4px}.pr b{font-size:21px}.pr s{color:#6d5a72;font-size:14px}mark{background:#c9431d;color:#fff;border-radius:6px;font-size:13px;font-weight:700;padding:1px 7px}time{color:#6d5a72;font-size:13px;padding-right:100px;min-height:30px;padding-top:6px}i{position:absolute;right:0;bottom:0;font-style:normal;font-weight:700;font-size:14px;background:#2a1a2e;color:#fff4e4;border-radius:9px;padding:7px 13px}#none{text-align:center;background:#4d3158;border-radius:14px;padding:26px 18px}footer{margin-top:26px;font-size:14px;color:#d9c8dc;text-align:center}footer p+p{margin-top:8px}</style></head><body><main><header><img src="digby.png" alt="Digby the raccoon"><h1>Digby’s Crates</h1><p>Vinyl deals I dug up. Old ones get thrown out.</p></header><ol>
-<li data-t="1798373541004"><a href="https://www.amazon.com/dp/B0GZSYYGT1" target="_blank" rel="nofollow noopener"><img src="img/48a967cb9239585d.jpg" alt="" width="104" height="104" loading="lazy"><span class="tx"><strong>wdsd</strong><em>to</em><span class="tags"><q>2xLP</q><q>3xLP</q><q>Limited edition</q><q>Box set</q><q>Color variant</q></span><small>30-day Low Price</small><span class="pr"><b>$24.99</b><s>$40.99</s><mark>-39%</mark></span><time>Checked Dec 27</time><i>Get it</i></span></a></li>
-</ol><p id="none" hidden>Nothing good enough right now. I’m still digging, come back tomorrow.</p><footer><p>Prices were right on the day I checked them and can change any time. The price on Amazon is the one that counts.</p></footer></main><script>
-var left=0;document.querySelectorAll('li').forEach(function(l){var old=Date.now()-l.dataset.t>259200000;l.hidden=old;if(!old)left++});document.getElementById('none').hidden=left>0
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Digby’s Crates: vinyl deals</title><meta name="description" content="Vinyl price drops Digby found. Old deals are taken out."><meta name="theme-color" content="#24132c"><link rel="icon" href="digby.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Hanken+Grotesk:wght@500;700;800&display=swap"><style>
+:root{--ink:#24132c;--cream:#fff4e4;--yellow:#f2bd4b;--orange:#ef5b34;--teal:#17a398;--show:Caprasimo,'Cooper Black',Georgia,serif}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;background:var(--ink)}
+body{color:var(--cream);font:500 16px/1.4 'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;overflow-x:hidden;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}a{color:inherit}
+:focus-visible{outline:4px solid var(--teal);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* the shop: rings, shelves, Digby behind his crate */
+#shop{position:relative;height:clamp(500px,72svh,640px);overflow:hidden;background:#3b2244;border-bottom:9px solid #1a0d20;isolation:isolate}
+#shelves{position:absolute;inset:0;width:100%;height:100%;opacity:.55;z-index:-3}
+#rings{position:absolute;left:50%;top:56%;width:0;height:0;z-index:-2}
+#rings span{position:absolute;border-radius:50%;left:calc(var(--r)*-1);top:calc(var(--r)*-1);width:calc(var(--r)*2);height:calc(var(--r)*2);background:var(--c);transition:transform .16s ease-out}
+#shop::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% 56%,transparent 40%,#1d0f24b0 100%);pointer-events:none}
+#digby{position:absolute;left:50%;bottom:-6px;height:82%;aspect-ratio:1000/1330;transform:translateX(-50%);display:block}
+#digby svg{width:100%;height:100%;display:block;overflow:visible}#digby text{font-family:var(--show)}
+#say{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:max-content;max-width:min(350px,calc(100% - 28px));min-height:52px;display:grid;place-items:center;background:var(--cream);color:var(--ink);border:4px solid var(--ink);border-radius:20px;padding:9px 18px;font:400 19px/1.2 var(--show);text-align:center;text-wrap:balance;z-index:2}
+#say::after{content:"";position:absolute;left:50%;bottom:-14px;width:20px;height:20px;background:inherit;border:solid var(--ink);border-width:0 4px 4px 0;transform:translateX(-50%) rotate(45deg) skew(12deg,12deg)}
+#say s{text-decoration:none;opacity:0}
+
+/* the counter under him */
+#bar{max-width:1120px;margin:auto;padding:26px 16px 4px;text-align:center}
+#bar p{font:400 clamp(20px,6.5vw,40px)/1.08 var(--show);text-wrap:balance;color:var(--yellow)}
+#tools{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:18px}
+#bar p span{display:inline-block}#kinds{display:flex;gap:8px;margin:10px -16px 0;padding:4px 16px;overflow-x:auto;scrollbar-width:none}#kinds::-webkit-scrollbar{display:none}#kinds button{flex:none}#kinds button:first-child{margin-left:auto}#kinds button:last-child{margin-right:auto}
+#tools button,#kinds button{min-height:44px;padding:0 17px;border-radius:22px;border:2px solid #6c4b78;font-weight:700}
+#tools button[aria-pressed=true],#kinds button[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
+#tools #pick{background:var(--orange);border-color:var(--orange);color:#24132c;font-weight:800}
+
+/* the records */
+ol{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:20px;max-width:1160px;margin:auto;padding:24px 14px 20px;perspective:1400px}
+li{flex:0 1 430px;min-width:0;width:100%;view-transition-class:rec}
+@media(min-width:760px){li{flex-basis:calc(50% - 10px);max-width:430px}}@media(min-width:1120px){li{flex-basis:calc(33.33% - 14px)}}
+.rec{--card:#4a2b57;--glow:#7b4c8d;--lab:var(--orange);--wax:#1a131d;--groove:#ffffff17;position:relative;display:flex;flex-direction:column;height:100%;padding:16px;border-radius:22px;text-decoration:none;background:radial-gradient(circle at 30% 24%,var(--glow),transparent 62%),var(--card);overflow:hidden;transition:transform .25s ease-out;transform-style:flat}
+.art{position:relative;display:block;aspect-ratio:1.5;margin-bottom:16px}
+.sleeve{position:absolute;left:0;top:0;height:100%;aspect-ratio:1;border-radius:5px;overflow:hidden;background:#fff;box-shadow:5px 5px 16px #0007;z-index:3}
+.sleeve img{width:100%;height:100%;object-fit:cover;display:block}
+.sleeve::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 42%,#ffffff8c 49%,#fff3 53%,transparent 60%);transform:translateX(calc((var(--g,.5) - .5)*220%));box-shadow:none}
+.sleeve::before{content:"";position:absolute;inset:0 auto 0 0;width:7px;background:linear-gradient(90deg,#0004,#0000);z-index:1}
+.bare{background:repeating-radial-gradient(circle at 50% 100%,var(--lab) 0 12%,var(--yellow) 12% 24%,var(--cream) 24% 36%,var(--teal) 36% 48%)}
+.box .sleeve{box-shadow:0 0 0 2px #0003,6px 0 0 #d9c7ad,7px 5px 16px #0008}
+.disc{position:absolute;left:0;top:3%;height:94%;aspect-ratio:1;border-radius:50%;transform:translateX(calc(4% + var(--out,0)*var(--far)));transition:transform .9s cubic-bezier(.2,1.25,.4,1);filter:drop-shadow(3px 3px 5px #0006)}
+.disc b{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,var(--ink) 0 2.2%,var(--lab) 2.8% 16%,#0006 16.6% 17.4%,transparent 18%),repeating-radial-gradient(circle,transparent 0 2.4%,var(--groove) 2.6% 3%),var(--wax)}
+.disc b::after{content:"";position:absolute;left:44%;top:37.5%;width:12%;height:3%;border-radius:3px;background:var(--cream)}
+.disc b::before{content:"";position:absolute;left:46.5%;top:59%;width:7%;height:2%;border-radius:3px;background:var(--cream);opacity:.75}
+.disc::after{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 20deg,transparent 0 6%,#ffffff3d 11%,transparent 17% 55%,#ffffff2e 61%,transparent 67%);-webkit-mask:radial-gradient(circle,transparent 18%,#000 18.5%);mask:radial-gradient(circle,transparent 18%,#000 18.5%)}
+.wax .disc b{--groove:#0000001f}
+.hype{position:absolute;right:-6px;bottom:-8px;width:116px;height:116px;z-index:4;border-radius:50%;display:grid;place-content:center;justify-items:center;background:var(--yellow);color:var(--ink);line-height:1;transform:rotate(-9deg);box-shadow:2px 4px 9px #0007}
+.hype::before{content:"";position:absolute;inset:5px;border-radius:50%;border:2px dashed #24132c80}
+.hype b{font:400 25px/1 var(--show)}.hype.long{width:128px;height:128px}.hype.long b{font-size:22px}
+.hype s{font-size:14px;font-weight:700;margin-top:5px}.hype mark{background:none;color:#a32608;font:400 18px/1 var(--show);margin-bottom:5px}
+strong{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;font:400 25px/1.1 var(--show);overflow-wrap:anywhere;padding-bottom:3px}
+em{font-style:normal;font-size:17px;margin-top:2px;overflow-wrap:anywhere}
+.why{font-weight:700;color:var(--yellow);margin-top:7px;line-height:1.3}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}q{quotes:none;font-size:14px;font-weight:700;line-height:1.2;border:2px solid #ffffff4d;border-radius:6px;padding:4px 8px}
+q.gold{color:var(--ink);border-color:transparent;background:linear-gradient(105deg,#d99c2b,#ffe9a8 45%,#e0a02c 58%,#f8d781);background-size:220% 100%;background-position:calc(var(--g,.5)*100%) 0}
+.buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:16px}time{font-size:14px;color:#ffe9d2}
+i{flex:none;font-style:normal;font-weight:800;font-size:17px;line-height:1;background:var(--cream);color:var(--ink);border-radius:26px;padding:17px 24px;transition:background .15s}
+.rec:active{transform:scale(.98)}.js .far .disc{--out:0}.js .far .hype{transform:rotate(20deg) scale(0)}.disc{--out:1}
+.js .hype{transition:transform .38s cubic-bezier(.3,1.7,.5,1) .5s}
+@media(hover:hover){.rec:hover i{background:var(--yellow)}.rec:hover .disc{--out:1.13}.rec:hover .hype{transform:rotate(4deg) scale(1.07);transition-delay:0s}}
+.picked .rec{animation:picked .8s ease-out;outline:5px solid var(--yellow)}@keyframes picked{0%{transform:none}25%{transform:rotate(-2.4deg) scale(1.03)}50%{transform:rotate(2deg) scale(1.03)}75%{transform:rotate(-1deg)}100%{transform:none}}
+
+#none{max-width:420px;margin:26px auto;padding:0 20px;text-align:center;font-size:18px;text-wrap:balance}
+footer{position:relative;overflow:hidden;margin-top:34px;padding:150px 20px 104px;text-align:center;font-size:15px;color:#ecdcec}
+footer>p{position:relative;max-width:330px;margin:0 auto 12px;text-wrap:balance}footer a{display:inline-block;padding:11px 4px;font-weight:700;color:var(--yellow)}
+#end{position:absolute;left:50%;top:0;width:1000px;height:1000px;margin-left:-500px}#end text{font:700 17px 'Hanken Grotesk',system-ui,sans-serif;letter-spacing:3px;fill:#c9adcf}
+#mini{position:fixed;left:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:9;width:58px;height:58px;border-radius:50%;background:radial-gradient(circle,var(--yellow) 0 37%,#1a131d 38% 78%,var(--teal) 79%);box-shadow:0 4px 16px #0008;display:grid;place-items:center}#mini svg{width:16px;height:16px;fill:var(--ink)}
+@media(min-width:760px){#shop{height:min(76svh,700px)}#say{font-size:24px;max-width:460px}}
+@media(max-width:350px){.hype{width:102px;height:102px}.hype b{font-size:21px}.hype.long b{font-size:18px}.hype.long{width:112px;height:112px}i{padding:16px 18px}strong{font-size:22px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<header id="shop"><h1 class="sr">Digby’s Crates</h1><svg id="shelves" aria-hidden="true" preserveAspectRatio="xMidYMin slice" viewBox="0 0 1600 700"></svg>
+<div id="rings" aria-hidden="true"><span style="--r:330px;--c:#ef5b34"></span><span style="--r:275px;--c:#f2bd4b"></span><span style="--r:220px;--c:#fff0d6"></span><span style="--r:165px;--c:#17a398"></span></div>
+<button id="digby" aria-label="Digby the raccoon. Press and he says something."><img src="digby.png" alt="" style="width:100%;margin-top:35%"></button><p id="say">Vinyl deals I dug up.</p><p class="sr" id="said" aria-live="polite"></p></header>
+<main><div id="bar"><p><span>Vinyl deals I dug up.</span> <span>Old ones get thrown out.</span></p><div id="tools"><button type="button" id="play" aria-pressed="false">Play the beat</button></div><div id="kinds" hidden></div></div>
+<ol>
+<li data-t="1798373541004"><a class="rec box wax" href="https://www.amazon.com/dp/B0GZSYYGT1" target="_blank" rel="nofollow noopener"><span class="art"><span class="disc" style="--far:52%"><b></b></span><span class="disc" style="--far:42%"><b></b></span><span class="disc" style="--far:32%"><b></b></span><span class="sleeve"><img src="img/48a967cb9239585d.jpg" alt=""></span><span class="hype"><mark>−39%</mark><b>$24.99</b><s>$40.99</s></span></span><strong>wdsd</strong><em>to</em><span class="why">30-day Low Price</span><span class="tags"><q>2xLP</q><q>3xLP</q><q class=gold>Limited edition</q><q>Box set</q><q>Color variant</q></span><span class="buy"><time>Checked Dec 27</time><i>Get it</i></span></a></li>
+</ol><p id="none" hidden>Nothing good enough right now. I’m still digging, come back tomorrow.</p></main>
+<footer><svg id="end" viewBox="0 0 1000 1000" aria-hidden="true"><circle cx="500" cy="500" r="496" fill="#160b1c"/><g fill="none" stroke="#3d2748" stroke-width="2"><circle cx="500" cy="500" r="484"/><circle cx="500" cy="500" r="476"/><circle cx="500" cy="500" r="468"/><circle cx="500" cy="500" r="460"/><circle cx="500" cy="500" r="452"/><circle cx="500" cy="500" r="444"/></g><path id="groove" d="M95 500 A405 405 0 0 1 905 500" fill="none"/><text text-anchor="middle"><textPath href="#groove" startOffset="50%">THAT’S THE WHOLE CRATE</textPath></text></svg>
+<p>Prices were right when I checked them and can change any time. The price on Amazon is the one that counts.</p></footer>
+<button id="mini" type="button" aria-label="Stop the beat" hidden><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 2h4.500v14H3zM10.500 2H15v14h-4.500z"/></svg></button>
+<script src="digby.js?27e17d42"></script><script>
+(function(){
+var $=function(i){return document.getElementById(i)},all=function(q,r){return [].slice.call((r||document).querySelectorAll(q))},calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement;
+/* old deals hide themselves */
+var recs=all('li').filter(function(l){var old=Date.now()-l.dataset.t>259200000;l.hidden=old;return !old}),empty=!recs.length;$('none').hidden=!empty;
+recs.forEach(function(l){var h=Math.floor((Date.now()-l.dataset.t)/36e5),t=l.querySelector('time');if(h<24&&h>=0)t.textContent='Checked '+(h<1?'just now':h===1?'an hour ago':h+' hours ago')});
+
+/* every card takes the colour of its cover */
+function hue(r,g,b){var f=function(v){v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)};r=f(r);g=f(g);b=f(b);var l=Math.cbrt(.4122*r+.5363*g+.0515*b),m=Math.cbrt(.2119*r+.6807*g+.1074*b),s=Math.cbrt(.0883*r+.2817*g+.63*b),A=1.978*l-2.4286*m+.4506*s,B=.026*l+.7828*m-.8087*s;return [Math.atan2(B,A)*180/Math.PI,Math.hypot(A,B)]}
+function dye(card,h){if(!window.CSS||!CSS.supports('color','oklch(.5 .1 20)'))return;var s=card.style;s.setProperty('--card','oklch(.36 .085 '+h+')');s.setProperty('--glow','oklch(.56 .13 '+h+')');s.setProperty('--lab','oklch(.7 .15 '+h+')');if(card.classList.contains('wax'))s.setProperty('--wax','oklch(.6 .15 '+h+')')}
+var own=[25,185,300,75,265,145,350];
+recs.forEach(function(l,i){var c=l.firstElementChild,im=c.querySelector('img');dye(c,own[i%7]);if(!im)return;
+ var go=function(){try{var k=document.createElement('canvas');k.width=k.height=28;var x=k.getContext('2d');x.drawImage(im,0,0,28,28);var d=x.getImageData(0,0,28,28).data,bin=[],j,q;for(j=0;j<36;j++)bin[j]=0;for(j=0;j<d.length;j+=4){q=hue(d[j],d[j+1],d[j+2]);if(q[1]>.035)bin[Math.floor((q[0]+360)%360/10)]+=q[1]}
+  var top=0;for(j=1;j<36;j++)if(bin[j]>bin[top])top=j;if(bin[top]>.8)dye(c,top*10+5)}catch(e){}};
+ if(im.complete&&im.naturalWidth)go();else im.addEventListener('load',go)});
+
+/* Digby */
+var D=window.Digby,box=$('digby'),svg,headEl,pose={mouth:'smirk',lid:.3,browTilt:.3,brow:.3},look=[0,0],aim=[0,0],lid=0,blinkAt=1500,talk=0,shown='',onStage=true,playing=null,busy=0;
+function full(){box.innerHTML='<svg viewBox="0 60 1000 1330" aria-hidden="true">'+D.draw(pose)+'</svg>';svg=box.firstChild;headEl=svg.querySelector('.head');shown=''}
+function face(o){var k=JSON.stringify(o);if(k===shown)return;shown=k;var t=document.createElementNS('http://www.w3.org/2000/svg','g');t.innerHTML=D.head(o);var n=t.querySelector('.head');headEl.replaceWith(n);headEl=n}
+if(D){if(empty)pose={mouth:'sad',lid:.5,browTilt:-.6,armL:'shrug',armR:'shrug'};full()}
+var n=recs.length,lines=empty?['Nothing good enough today. I have standards.','Still digging. Come back tomorrow.','I found a polka box set. You are welcome that I hid it.']:[
+ n===1?'One good one today. I checked.':n+' good ones today. I checked.','You came for one record. Sure you did.','I check the prices. You check your shelf space.','Your shelf is full? Buy a shelf.','I throw the old deals out. Raccoon, ironically.','Keep staring. The price won’t get shy.','It’s not hoarding if it’s alphabetical.','Tell them it was a gift. From you.'];
+var li=0,typing;
+function say(t){clearInterval(typing);$('said').textContent=t;var i=calm?t.length:0,p=$('say'),put=function(){p.textContent=t.slice(0,i);if(i<t.length){var s=document.createElement('s');s.textContent=t.slice(i);p.appendChild(s)}};put();if(calm)return;talk=1;typing=setInterval(function(){i++;put();if(i>=t.length){clearInterval(typing);talk=0}},36)}
+setTimeout(function(){say(lines[0])},calm?0:500);
+box.addEventListener('click',function(){li=(li+1)%lines.length;say(lines[li]);hop=performance.now()});
+var hop=-1e4;
+addEventListener('pointermove',function(e){eyes(e.clientX,e.clientY)},{passive:true});addEventListener('pointerdown',function(e){eyes(e.clientX,e.clientY)},{passive:true});
+function eyes(x,y){var r=box.getBoundingClientRect();aim=[Math.max(-1,Math.min(1,(x-r.left-r.width/2)/220)),Math.max(-1,Math.min(1,(y-r.top-r.height*.3)/260))];busy=performance.now()}
+
+/* shelves full of records behind him */
+(function(){var h='',c=['#8a3b5c','#17a398','#d9a441','#ef5b34','#3d4c9e','#e9dcc3','#6b9e4f','#5d4a68'];[0,215,430].forEach(function(y,r){var x=0,i=r*37+5;while(x<1600){var w=5+i*7919%6,t=180+i*104729%9;h+='<rect x="'+x+'" y="'+(y+200-t)+'" width="'+w+'" height="'+t+'" fill="'+c[(i*31+(i>>1))%8]+'"/>';x+=w+1.5;i++}h+='<rect y="'+(y+200)+'" width="1600" height="15" fill="#7c452c"/>'});$('shelves').innerHTML=h})();
+
+/* the beat: made for Digby, 92 beats a minute; loops from the second bar */
+var ctx,buf,src,t0=0,BEAT=60/92,away=false;
+function mark(on){$('play').setAttribute('aria-pressed',on);$('play').textContent=on?'Stop the beat':'Play the beat';$('mini').hidden=!on||!away}
+$('mini').addEventListener('click',stop);if('IntersectionObserver' in window)new IntersectionObserver(function(es){away=!es[0].isIntersecting;mark(!!playing)}).observe($('play'));
+function stop(){if(src)src.stop();src=null;playing=null;mark(false);if(D&&!empty){pose.armL='rest';full()}}
+$('play').addEventListener('click',function(){if(playing)return stop();playing='wait';mark(true);
+ try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();ctx.resume()}catch(e){return stop()}
+ (buf?Promise.resolve(buf):fetch('beat.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer()}).then(function(a){return new Promise(function(ok,no){ctx.decodeAudioData(a,ok,no)})})).then(function(b){buf=b;if(playing!=='wait')return;src=ctx.createBufferSource();src.buffer=b;src.loop=true;src.loopStart=BEAT*4;src.loopEnd=BEAT*16;var g=ctx.createGain();g.gain.value=.7;src.connect(g);g.connect(ctx.destination);src.start();t0=ctx.currentTime;playing='on';if(D&&!empty){pose.armL='cup';full()}say('Good taste. I made this one.')}).catch(stop)});
+document.addEventListener('visibilitychange',function(){if(ctx)document.hidden?ctx.suspend():playing&&ctx.resume()});
+
+/* records slide out and turn when you scroll */
+var discs=[],seen=[];recs.forEach(function(l){var o={l:l,c:l.firstElementChild,b:all('.disc b',l),on:false};discs.push(o)});
+if(!calm&&'IntersectionObserver' in window){root.classList.add('js');
+ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.firstElementChild.classList.remove('far');io.unobserve(e.target)}})},{threshold:.35}),near=new IntersectionObserver(function(es){es.forEach(function(e){discs.forEach(function(o){if(o.l===e.target)o.on=e.isIntersecting})})});
+ recs.forEach(function(l){l.firstElementChild.classList.add('far');io.observe(l);near.observe(l)});
+ new IntersectionObserver(function(es){onStage=es[0].isIntersecting}).observe($('shop'));
+ var last=-1,spin=0,then=0,rings=all('#rings span');
+ requestAnimationFrame(function tick(now){requestAnimationFrame(tick);if(now-then<30)return;var dt=Math.min(100,now-then);then=now;
+  var y=scrollY,on=playing==='on',beat=on?(ctx.currentTime-t0)/BEAT:0,hit=on?Math.pow(1-beat%1,2):0;if(on)spin+=dt*.2;
+  if(y!==last||on){last=y;var a=y*.45+spin,H=innerHeight;discs.forEach(function(o){if(!o.on)return;var r=o.l.getBoundingClientRect();o.b.forEach(function(b,i){b.style.transform='rotate('+(a+i*50)+'deg)'});if(!o.tilt)o.c.style.setProperty('--g',Math.max(0,Math.min(1,1-(r.top+r.height/2)/H)).toFixed(3))})}
+  if(!D||!onStage)return;
+  if(now-busy>2600)aim=[Math.sin(now/1900)*.5,Math.sin(now/2700)*.25];
+  look[0]+=(aim[0]-look[0])*.22;look[1]+=(aim[1]-look[1])*.22;
+  if(now>blinkAt+170)blinkAt=now+1800+Math.random()*3200;var shut=now>blinkAt;
+  var j=Math.max(0,1-(now-hop)/420),up=j>0&&j<1?Math.sin(j*Math.PI):0,m=talk?['open','smile','o','ee'][Math.floor(now/105)%4]:pose.mouth;
+  var o=Object.assign({},pose,{lookX:Math.round(look[0]*14)/14,lookY:Math.round(look[1]*14)/14,lid:shut?1:up>.3?0:pose.lid,brow:pose.brow+(up>.3?.7:0),mouth:m,open:.45});
+  face(o);headEl.setAttribute('transform','translate('+(look[0]*9).toFixed(1)+' '+(hit*20-up*34+Math.sin(now/900)*3).toFixed(1)+') rotate('+(look[0]*2.5+(on?Math.sin(beat*Math.PI)*3.5:0)).toFixed(2)+' 500 640)');
+  rings.forEach(function(r,i){r.style.transform='scale('+(1+hit*(.02+i*.018)).toFixed(3)+')'})
+ });
+ if(matchMedia('(hover:hover)').matches)discs.forEach(function(o){o.l.addEventListener('pointermove',function(e){var r=o.l.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;o.tilt=1;o.c.style.transform='rotateY('+((x-.5)*9).toFixed(1)+'deg) rotateX('+((.5-y)*7).toFixed(1)+'deg)';o.c.style.setProperty('--g',x.toFixed(3))});o.l.addEventListener('pointerleave',function(){o.tilt=0;o.c.style.transform=''})});
+}
+
+/* with more records: pick by kind, or let Digby pick */
+function add(box,t,id,fn){var b=document.createElement('button');b.type='button';b.textContent=t;if(id)b.id=id;b.onclick=fn;box.appendChild(b);return b}
+if(n>2){var pk=-1;add($('tools'),'Digby, pick one','pick',function(){var L=recs.filter(function(l){return !l.hidden}),i;do i=Math.floor(Math.random()*L.length);while(L.length>1&&L[i]===pk);pk=L[i];all('.picked').forEach(function(l){l.classList.remove('picked')});pk.scrollIntoView({behavior:calm?'auto':'smooth',block:'center'});setTimeout(function(){pk.classList.add('picked')},calm?0:450)});
+ var kinds={};recs.forEach(function(l){all('q',l).forEach(function(q){(kinds[q.textContent]=kinds[q.textContent]||[]).push(l)})});kinds=Object.keys(kinds).filter(function(k){return kinds[k].length<n}).sort(function(a,b){return kinds[b].length-kinds[a].length}).slice(0,5);
+ if(n>3&&kinds.length){$('kinds').hidden=false;var bs=[],show=function(k,b){var run=function(){recs.forEach(function(l){l.hidden=!!k&&!all('q',l).some(function(q){return q.textContent===k});l.classList.remove('picked')});bs.forEach(function(x){x.setAttribute('aria-pressed',x===b)})};document.startViewTransition&&!calm?document.startViewTransition(run):run()};
+  ['All'].concat(kinds).forEach(function(k,i){var b=add($('kinds'),k,'',function(){show(i?k:'',b)});b.setAttribute('aria-pressed',!i);bs.push(b)})}}
+})();
+/* browsers keep a page for 10 minutes: ask for the newest version, and load it once if this one is old */
+var V='3c8625069831';fetch('version.txt?'+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():V}).then(function(n){n=n.trim();if(!/^[0-9a-f]{12}$/.test(n)||n===V||sessionStorage.getItem('v')===n)return;sessionStorage.setItem('v',n);return fetch(location.pathname,{cache:'reload'}).then(function(){location.reload()})}).catch(function(){})
 </script></body></html>
